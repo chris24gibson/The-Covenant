@@ -28,11 +28,10 @@ function fnPara(n){
 function bookParts(BOOK,bi){
 const D=JSON.parse(fs.readFileSync(`/home/claude/print/${BOOK}.print.json`,'utf8'));
 const children=[];
-children.push(new Paragraph({alignment:AlignmentType.CENTER,keepNext:true,keepLines:true,pageBreakBefore:VOL&&NEWPAGE.has(BOOK),spacing:{before:(VOL&&bi>0&&!NEWPAGE.has(BOOK))?320:(VOL?0:240),after:40},
-  children:[new TextRun({text:'BK'+bi,font:F,size:2,color:'FFFFFF'}),new TextRun({text:BOOK.toUpperCase(),font:F,size:VOL?TSZ:40,bold:true,color:DARK,characterSpacing:VOL?30:60})]}));
-children.push(new Paragraph({alignment:AlignmentType.CENTER,keepNext:true,spacing:{before:0,after:VOL?160:200},
+// the book's name with the gold rule under it (no Bible title line under the name: Pop, Dec 13)
+children.push(new Paragraph({alignment:AlignmentType.CENTER,keepNext:true,keepLines:true,pageBreakBefore:VOL&&NEWPAGE.has(BOOK),spacing:{before:(VOL&&bi>0&&!NEWPAGE.has(BOOK))?320:(VOL?0:240),after:VOL?160:200},
   border:{bottom:{style:BorderStyle.SINGLE,size:6,color:GOLD,space:6}},
-  children:[new TextRun({text:'The Covenant',font:F,size:16,italics:true,color:BROWN})]}));
+  children:[new TextRun({text:'BK'+bi,font:F,size:2,color:'FFFFFF'}),new TextRun({text:BOOK.toUpperCase(),font:F,size:VOL?TSZ:40,bold:true,color:DARK,characterSpacing:VOL?30:60})]}));
 const body=[];
 for(const c of Object.keys(D).sort((a,b)=>a-b)){
   const {blocks,notes}=D[c]; const byV={};
