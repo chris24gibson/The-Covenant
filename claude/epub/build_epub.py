@@ -181,7 +181,7 @@ for t in TESTS:
             top = ''
             if k == 0:
                 grid = ' '.join(f'<a href="{cmap[c]}">{c}</a>' for c, _ in [x for p_ in parts for x in p_]) if len(b['chapters']) > 1 else ''
-                top = (f'<h1 class="bt" id="{bs}">{esc(name.upper())}</h1>\n<p class="bsub">The Covenant</p>\n'
+                top = (f'<h1 class="bt" id="{bs}">{esc(name.upper())}</h1>\n'
                        + (f'<p class="cgrid">{grid}</p>\n' if grid else ''))
             add(fid, name, top + '\n'.join(ch for _, ch in part))
             stats['files'] += 1
@@ -300,8 +300,7 @@ h1, h2, h3 { font-weight: bold; page-break-after: avoid; }
 dl.abbr { margin: 0; }
 dl.abbr dt { font-weight: bold; margin-top: 0.4em; }
 dl.abbr dd { margin: 0 0 0 1.5em; }
-.bt { text-align: center; font-size: 1.5em; letter-spacing: 0.1em; color: #2C1A0E; margin: 1.2em 0 0.1em; }
-.bsub { text-align: center; font-style: italic; font-size: 0.85em; color: #5C3A1E; text-indent: 0; margin: 0 0 1em; padding-bottom: 0.6em; border-bottom: 1px solid #9B7B52; }
+.bt { text-align: center; font-size: 1.5em; letter-spacing: 0.1em; color: #2C1A0E; margin: 1.2em 0 1em; padding-bottom: 0.6em; border-bottom: 1px solid #9B7B52; }
 .cgrid { text-align: center; text-indent: 0; font-size: 0.85em; line-height: 2; margin: 0 0 1.5em; }
 .cgrid a { text-decoration: none; padding: 0 0.25em; }
 .chapter { }
