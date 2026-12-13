@@ -1,6 +1,6 @@
 # build_epub.py: The Covenant, Vol. 1 (Old and New Testaments with notes), as a reflowable EPUB 3 for Kindle (KDP).
 #
-#   python3 claude/epub/build_epub.py OUT.epub [--pn DIR] [--all-notes] [--readme README.md]
+#   python3 claude/epub/build_epub.py OUT.epub [--pn DIR] [--all-notes] [--readme README.md] [--cover cover.jpg]
 #
 # Built straight from the repo, not from the print PDF:
 #   - text, headings and verse markers from fsb-content.json (the 66 canonical books, Greek additions to Esther and
@@ -20,6 +20,7 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 ap = argparse.ArgumentParser()
 ap.add_argument('out'); ap.add_argument('--pn', default=None); ap.add_argument('--all-notes', action='store_true')
 ap.add_argument('--readme', default=os.path.join(REPO, 'README.md'))
+ap.add_argument('--cover', default=os.path.join(REPO, 'claude/epub/cover.jpg'))   # embedded cover image (KDP needs one inside the book)
 A = ap.parse_args()
 
 D = json.load(open(os.path.join(REPO, 'fsb-content.json'), encoding='utf-8'))
@@ -323,6 +324,8 @@ now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'
 manifest = ['<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
             '<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>',
             '<item id="css" href="css/covenant.css" media-type="text/css"/>']
+if A.cover:   # image only, no HTML cover page (KDP: an HTML cover page can show the cover twice)
+    manifest.append('<item id="cover-image" href="images/cover.jpg" media-type="image/jpeg" properties="cover-image"/>')
 spine = []
 for fid, href, title, body, battr in files:
     manifest.append(f'<item id="x-{fid}" href="{href}" media-type="application/xhtml+xml"/>')
@@ -335,7 +338,7 @@ opf = f'''<?xml version="1.0" encoding="UTF-8"?>
 <dc:creator>Christopher Gibson</dc:creator>
 <dc:language>en</dc:language>
 <dc:rights>Copyright © 2026 Christopher Gibson. All rights reserved.</dc:rights>
-<meta property="dcterms:modified">{now}</meta>
+<meta property="dcterms:modified">{now}</meta>{chr(10) + '<meta name="cover" content="cover-image"/>' if A.cover else ''}
 </metadata>
 <manifest>
 {chr(10).join(manifest)}
@@ -350,6 +353,7 @@ with zipfile.ZipFile(A.out, 'w') as z:
     zc = lambda n, s: z.writestr(n, s, compress_type=zipfile.ZIP_DEFLATED)
     zc('META-INF/container.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>\n')
     zc('OEBPS/content.opf', opf); zc('OEBPS/nav.xhtml', nav); zc('OEBPS/toc.ncx', ncx); zc('OEBPS/css/covenant.css', CSS)
+    if A.cover: z.write(A.cover, 'OEBPS/images/cover.jpg', compress_type=zipfile.ZIP_STORED)
     for fid, href, title, body, battr in files:
         zc('OEBPS/' + href, XHTML.format(title=esc(title), body=body, bodyattr=battr))
 print(f"books {sum(len(t[2]) for t in nav_books)}, book files {stats['files']}, notes {stats['notes']} "

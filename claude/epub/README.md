@@ -12,6 +12,6 @@ python3 claude/epub/build_epub.py TheCovenant-Vol1-Kindle.epub --pn PN_DIR
 
 Notes: a small superscript letter (a, b, c, restarting each chapter) follows the last words of the verse the note belongs to. It links to the note (`epub:type="noteref"` to an `aside epub:type="footnote"`, so Kindle shows a pop-up). The notes also stand together at the end of each chapter, and each note's reference links back to the verse.
 
-Front matter: title page, copyright page (no ISBN; KDP needs none for an eBook), contents, A Note on This Translation, About the Notes (with the abbreviations). Each book opens with a row of chapter links. The navigation lists testaments, books and chapters. No cover: KDP takes the eBook cover as a separate upload.
+Front matter: title page, copyright page (no ISBN; KDP needs none for an eBook), contents, A Note on This Translation, About the Notes (with the abbreviations). Each book opens with a row of chapter links. The navigation lists testaments, books and chapters. Cover: Pop's cover (`claude/epub/cover.jpg`, 1664×2496) is embedded as the book's cover image (`properties="cover-image"` plus `<meta name="cover">`, no HTML cover page), as KDP asks; `--cover FILE` uses another. KDP also takes the same image as the separate marketing cover upload.
 
 Check the result with EPUBCheck (`java -jar epubcheck.jar FILE.epub`, from github.com/w3c/epubcheck releases); the Dec 5 build passed with no errors or warnings.
