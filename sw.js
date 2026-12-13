@@ -1,4 +1,4 @@
-/* Fireside Bible · offline service worker
+/* The Covenant · offline service worker
  *
  * What it does
  *   - On first visit it saves the reader, the whole Bible, the notes, the
@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';   // v2 (Dec 2026): the rename to The Covenant and its new icon
 const LIVE    = 'fsb-live-'    + CACHE_VERSION;   // what the app reads from
 const PENDING = 'fsb-pending-' + CACHE_VERSION;   // a downloaded update, waiting
 const EXTRA   = 'fsb-extra-'   + CACHE_VERSION;   // font files and the About text
@@ -34,7 +34,7 @@ const CORE = [
 // The app manifest and icons are left to the browser on purpose. iPhone
 // fetches the home-screen icon itself when you tap Add to Home Screen, and if
 // this worker answers that request it can fall back to a plain letter tile.
-const LEFT_ALONE = ['./manifest.webmanifest', './icons/'];
+const LEFT_ALONE = ['./manifest.webmanifest', './icons/', './favicon.ico'];
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..700&display=swap';
 const README   = 'https://raw.githubusercontent.com/firesidebible/Fireside-Bible/main/README.md';
 

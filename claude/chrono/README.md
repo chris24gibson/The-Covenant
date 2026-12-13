@@ -1,6 +1,6 @@
 # Chronological order (Dec 11, 2026)
 
-Our own chronological reading order for the Fireside Bible, built on the general plan of a chronological Bible (events in the order they happened, psalms and prophets placed with their history, the Gospels woven into one account, Paul's letters placed where Acts shows him writing them). Only the Fireside text is used; there is no connecting narration.
+Our own chronological reading order for The Covenant, built on the general plan of a chronological Bible (events in the order they happened, psalms and prophets placed with their history, the Gospels woven into one account, Paul's letters placed where Acts shows him writing them). Only the Fireside text is used; there is no connecting narration.
 
 Pop's choices: our own order (Dec 11), the Gospels woven by section with every verse kept, the Apocrypha left out (66 books only), and the print book with no notes in one volume set like Vol. 2.
 

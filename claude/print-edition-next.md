@@ -2,6 +2,15 @@
 
 Read this together with `claude/print-edition-plan.md` (decisions, specs) and `claude/print-build-v2.md` (the current `prep.py` and `stamp.py`; **apply the `stamp.py` fix below**). This doc replaces the plan's "Blockers found" and "Where things stand" sections.
 
+
+## The rename to The Covenant (Dec 12–13)
+Pop renamed the Bible "The Covenant: The Bible in Narrative Present Tense" (Dec 12). Every reader-facing "Fireside Bible" now reads "The Covenant":
+- **Print** (`print-tools/frontmatter.py`, `chrono/print/frontmatter_chrono.py`, `build.js`, `build_chrono.js`): half title THE COVENANT; title page THE / COVENANT / rule / "The Bible in Narrative Present Tense" / volume; copyright line and PDF title; the line under each book's name. Rebuilt: `TheCovenant-Vol1-808pp.pdf`, `TheCovenant-Vol2-814pp.pdf`, `TheCovenant-Chronological-741pp.pdf` in the project files' `fireside-print/`. Same page counts as before; KDP margin check passes; word checks show only the name changed.
+- **Notes:** where a note said "the Fireside" (meaning this translation) it now says "this version" (same length, so nothing reflows, and it doesn't clash with the word covenant in the text). 521 places in `fsb-notes.json` and the print lists. The nine lists that lived only in the claude.ai project (Genesis to Ruth, Matthew) are now in the repo as `claude/print-notes-<book>.json` with the same change, so `--pn` is no longer needed.
+- **eBook:** `epub/build_epub.py` title page, copyright and metadata; `TheCovenant-Vol1-Kindle.epub` (EPUBCheck clean). Book id kept. New covers from Pop's artwork: `epub/make_cover.py` → `TheCovenant-Vol1-Kindle-cover-navy.jpg` / `-cream.jpg`. Listing: `TheCovenant-Vol1-Kindle-KDP-listing.txt`.
+- **Web reader:** title, header, splash, About (README), manifest (short_name "Covenant"), Pop's icon (`claude/icons/make_icons.py`; apple-touch-icon 180×180 opaque PNG), service-worker cache v2.
+- **Left with the old name on purpose:** the repo name and its URLs, the `fsb-` file and cache names, internal working docs (`notes-vol1-*.md` and older sections of this file).
+
 ## Starting a new session
 1. Clone the repo with push access: `add_repo firesidebible/Fireside-Bible`, access "push". If the session's automatic approval check refuses, ask Pop to confirm and retry once (on Nov 30 it was refused once, then went through after Pop approved). Read-only fallback: `add_repo` with access "read" (the repo is public).
 2. Rebuild the work folder `/home/claude/print/` from `claude/print-build-v2.md` (`prep.py`, `stamp.py`) and `claude/print-edition-plan.md` (`build.js`, `patch.py`), plus `vtext.py`, `bcheck.py` and `movemk.py` below. Set `NODE_PATH=/opt/npm-tools/node_modules`. The scripts expect the repo at `/home/claude/fireside-bible`. (With a hand list, `prep.py` ignores MAXPER and WORDS: `python3 prep.py BOOK 0 0 BOOK.hand.json`.) The docx skill's `soffice.py` is under `/root/.claude/skills/synced/*/docx/scripts/office/`.

@@ -1,4 +1,4 @@
-// build_chrono.js PLAN.json OUT.docx : the chronological Fireside Bible as one DOCX, 7x10, two columns, no notes.
+// build_chrono.js PLAN.json OUT.docx : the chronological Covenant as one DOCX, 7x10, two columns, no notes.
 // Reads each book's BOOK.print.json (prep.py BOOK 0 0) from the work folder. Each part opens on a new page with
 // its title across the page; each passage opens with a heading naming its book and verses. Hidden white marks
 // ("PT<n>" for a part, "BK<k>" for the k-th passage, and each chapter's number) let mkvol_chrono.py set the
@@ -44,7 +44,7 @@ PLAN.parts.forEach((part,pi)=>{
       children:[new TextRun({text:part.title.toUpperCase(),font:F,size:34,bold:true,color:DARK,characterSpacing:30})]}),
     new Paragraph({alignment:AlignmentType.CENTER,keepNext:true,spacing:{before:0,after:220},
       border:{bottom:{style:BorderStyle.SINGLE,size:6,color:GOLD,space:6}},
-      children:[new TextRun({text:'The Fireside Bible',font:F,size:16,italics:true,color:BROWN})]})];
+      children:[new TextRun({text:'The Covenant',font:F,size:16,italics:true,color:BROWN})]})];
   const body=[];
   part.passages.forEach((ps,qi)=>{
     const D=book(ps.book); const k=K++;

@@ -1,4 +1,4 @@
-// build.js BOOK : Fireside print test, 7x10, two columns, footnotes
+// build.js BOOK : The Covenant print build, 7x10, two columns, footnotes
 const fs=require('fs');
 const {Document,Packer,Paragraph,TextRun,Header,AlignmentType,SectionType,PageNumber,
   FootnoteReferenceRun,TabStopType,BorderStyle,LineRuleType}=require('docx');
@@ -32,7 +32,7 @@ children.push(new Paragraph({alignment:AlignmentType.CENTER,keepNext:true,keepLi
   children:[new TextRun({text:'BK'+bi,font:F,size:2,color:'FFFFFF'}),new TextRun({text:BOOK.toUpperCase(),font:F,size:VOL?TSZ:40,bold:true,color:DARK,characterSpacing:VOL?30:60})]}));
 children.push(new Paragraph({alignment:AlignmentType.CENTER,keepNext:true,spacing:{before:0,after:VOL?160:200},
   border:{bottom:{style:BorderStyle.SINGLE,size:6,color:GOLD,space:6}},
-  children:[new TextRun({text:'The Fireside Bible',font:F,size:16,italics:true,color:BROWN})]}));
+  children:[new TextRun({text:'The Covenant',font:F,size:16,italics:true,color:BROWN})]}));
 const body=[];
 for(const c of Object.keys(D).sort((a,b)=>a-b)){
   const {blocks,notes}=D[c]; const byV={};
