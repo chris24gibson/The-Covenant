@@ -1,4 +1,4 @@
-# build_epub.py: the Fireside Bible, Vol. 1 (Old and New Testaments with notes), as a reflowable EPUB 3 for Kindle (KDP).
+# build_epub.py: The Covenant, Vol. 1 (Old and New Testaments with notes), as a reflowable EPUB 3 for Kindle (KDP).
 #
 #   python3 claude/epub/build_epub.py OUT.epub [--pn DIR] [--all-notes] [--readme README.md]
 #
@@ -6,7 +6,7 @@
 #   - text, headings and verse markers from fsb-content.json (the 66 canonical books, Greek additions to Esther and
 #     Daniel included, as in the print Vol. 1);
 #   - notes from claude/print-notes-<book>.json, [ref, category, lemma, text]. Nine lists (Genesis to Ruth, and Matthew)
-#     live only in the claude.ai Fireside Bible project; copy them into a folder as <book>.json and pass it with --pn;
+#     live only in the claude.ai Bible project (claude_proj_011CYvafsVGd9mfKaNyVcTJQ); copy them into a folder as <book>.json and pass it with --pn;
 #   - by default the 233 cut-first notes in claude/print-tools/cutfirst.json are left out, so the eBook carries the
 #     same 1,571 notes as the print book. --all-notes keeps all 1,804;
 #   - "A Note on This Translation" from README.md (or --readme).
@@ -58,7 +58,7 @@ def heading_html(h):
 XHTML = '''<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en" lang="en">
-<head><meta charset="UTF-8"/><title>{title}</title><link rel="stylesheet" type="text/css" href="../css/fireside.css"/></head>
+<head><meta charset="UTF-8"/><title>{title}</title><link rel="stylesheet" type="text/css" href="../css/covenant.css"/></head>
 <body{bodyattr}>
 {body}
 </body>
@@ -71,15 +71,16 @@ def add(fid, title, body, bodyattr=''):
 # ---- front matter -------------------------------------------------------------------------------
 add('title', 'Title Page', '''<section epub:type="titlepage" class="titlepage">
 <p class="tp-the">THE</p>
-<h1 class="tp-title">FIRESIDE BIBLE</h1>
+<h1 class="tp-title">COVENANT</h1>
 <hr class="tp-rule"/>
+<p class="tp-tag">The Bible in Narrative Present Tense</p>
 <p class="tp-vol">Volume One</p>
 <p class="tp-sub">The Old and New Testaments<br/>with Notes</p>
 </section>''', ' class="fm"')
 add('copyright', 'Copyright', '''<section epub:type="copyright-page" class="copyright">
-<p><i>The Fireside Bible</i>, Volume One: The Old and New Testaments with Notes</p>
+<p><i>The Covenant: The Bible in Narrative Present Tense</i>, Volume One: The Old and New Testaments with Notes</p>
 <p>Copyright © 2026 Christopher Gibson. All rights reserved.</p>
-<p>The Fireside Bible is a paraphrase built on the World English Bible, which is in the public domain.</p>
+<p><i>The Covenant</i> is a paraphrase built on the World English Bible, which is in the public domain.</p>
 </section>''', ' class="fm"')
 
 md = open(A.readme, encoding='utf-8').read().strip().split('\n')
@@ -179,7 +180,7 @@ for t in TESTS:
             top = ''
             if k == 0:
                 grid = ' '.join(f'<a href="{cmap[c]}">{c}</a>' for c, _ in [x for p_ in parts for x in p_]) if len(b['chapters']) > 1 else ''
-                top = (f'<h1 class="bt" id="{bs}">{esc(name.upper())}</h1>\n<p class="bsub">The Fireside Bible</p>\n'
+                top = (f'<h1 class="bt" id="{bs}">{esc(name.upper())}</h1>\n<p class="bsub">The Covenant</p>\n'
                        + (f'<p class="cgrid">{grid}</p>\n' if grid else ''))
             add(fid, name, top + '\n'.join(ch for _, ch in part))
             stats['files'] += 1
@@ -234,7 +235,7 @@ first_body = nav_books[0][2][0][1]
 nav = f'''<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en" lang="en">
-<head><meta charset="UTF-8"/><title>Contents</title><link rel="stylesheet" type="text/css" href="css/fireside.css"/></head>
+<head><meta charset="UTF-8"/><title>Contents</title><link rel="stylesheet" type="text/css" href="css/covenant.css"/></head>
 <body>
 <nav epub:type="toc" id="toc"><h1>Contents</h1>
 {navlist()}
@@ -246,7 +247,7 @@ nav = f'''<?xml version="1.0" encoding="UTF-8"?>
 </body>
 </html>
 '''
-BOOKID = 'urn:uuid:' + str(uuid.uuid5(uuid.NAMESPACE_URL, 'fireside-bible/vol1/epub'))
+BOOKID = 'urn:uuid:' + str(uuid.uuid5(uuid.NAMESPACE_URL, 'fireside-bible/vol1/epub'))   # id kept from before the rename, so the book stays the same book
 po = [1]
 def np(label, src, kids=''):
     i = po[0]; po[0] += 1
@@ -265,7 +266,7 @@ def ncxpoints():
 ncx = f'''<?xml version="1.0" encoding="UTF-8"?>
 <ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="en">
 <head><meta name="dtb:uid" content="{BOOKID}"/><meta name="dtb:depth" content="3"/><meta name="dtb:totalPageCount" content="0"/><meta name="dtb:maxPageNumber" content="0"/></head>
-<docTitle><text>The Fireside Bible, Volume One</text></docTitle>
+<docTitle><text>The Covenant, Volume One</text></docTitle>
 <navMap>
 {ncxpoints()}
 </navMap>
@@ -280,6 +281,7 @@ h1, h2, h3 { font-weight: bold; page-break-after: avoid; }
 .tp-the { font-size: 1.1em; letter-spacing: 0.3em; color: #5C3A1E; margin: 0; text-indent: 0; }
 .tp-title { font-size: 2.1em; letter-spacing: 0.12em; color: #2C1A0E; margin: 0.2em 0; }
 .tp-rule { width: 30%; margin: 1em auto; border: 0; border-top: 1px solid #9B7B52; }
+.tp-tag { font-size: 1.05em; margin: 0 0 0.6em; text-indent: 0; }
 .tp-vol { font-style: italic; font-size: 1.3em; color: #5C3A1E; margin: 0.6em 0; text-indent: 0; }
 .tp-sub { font-size: 1.05em; margin: 1.2em 0 0; text-indent: 0; }
 .copyright { margin-top: 30%; font-size: 0.85em; }
@@ -320,7 +322,7 @@ a.fr { font-weight: bold; color: #9B7B52; text-decoration: none; }
 now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 manifest = ['<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
             '<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>',
-            '<item id="css" href="css/fireside.css" media-type="text/css"/>']
+            '<item id="css" href="css/covenant.css" media-type="text/css"/>']
 spine = []
 for fid, href, title, body, battr in files:
     manifest.append(f'<item id="x-{fid}" href="{href}" media-type="application/xhtml+xml"/>')
@@ -329,7 +331,7 @@ opf = f'''<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="en">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
 <dc:identifier id="bookid">{BOOKID}</dc:identifier>
-<dc:title>The Fireside Bible, Volume One: The Old and New Testaments with Notes</dc:title>
+<dc:title>The Covenant: The Bible in Narrative Present Tense, Volume One: The Old and New Testaments with Notes</dc:title>
 <dc:creator>Christopher Gibson</dc:creator>
 <dc:language>en</dc:language>
 <dc:rights>Copyright © 2026 Christopher Gibson. All rights reserved.</dc:rights>
@@ -347,7 +349,7 @@ with zipfile.ZipFile(A.out, 'w') as z:
     z.writestr(zipfile.ZipInfo('mimetype'), 'application/epub+zip', compress_type=zipfile.ZIP_STORED)
     zc = lambda n, s: z.writestr(n, s, compress_type=zipfile.ZIP_DEFLATED)
     zc('META-INF/container.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>\n')
-    zc('OEBPS/content.opf', opf); zc('OEBPS/nav.xhtml', nav); zc('OEBPS/toc.ncx', ncx); zc('OEBPS/css/fireside.css', CSS)
+    zc('OEBPS/content.opf', opf); zc('OEBPS/nav.xhtml', nav); zc('OEBPS/toc.ncx', ncx); zc('OEBPS/css/covenant.css', CSS)
     for fid, href, title, body, battr in files:
         zc('OEBPS/' + href, XHTML.format(title=esc(title), body=body, bodyattr=battr))
 print(f"books {sum(len(t[2]) for t in nav_books)}, book files {stats['files']}, notes {stats['notes']} "

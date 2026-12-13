@@ -37,15 +37,16 @@ TW = W - MI - MO
 rgb = lambda c: tuple(int(c[k:k + 2], 16) / 255 for k in (0, 2, 4))
 
 # ---- wording ---------------------------------------------------------------------------------
+TAGLINE = 'The Bible in Narrative Present Tense'   # the title's subtitle (Pop, Dec 12: "The Covenant: The Bible in Narrative Present Tense")
 FM = {'volume': 'The Chronological Edition', 'sub': ['The Old and New Testaments', 'in the Order of Events'],
       'isbn': 'ISBN [to come: Chronological Edition]', 'apocrypha_para': False, 'abbrev': False}
 ABOUT = [
-    'This edition sets the whole of the Fireside Bible in the order its events happened. The psalms stand beside '
+    'This edition sets the whole of *The Covenant* in the order its events happened. The psalms stand beside '
     'the stories they grew out of, and the prophets beside the kings they spoke to. The four Gospels are woven into '
     'one account, with each Gospel’s telling of an event set together, and Paul’s letters stand where the book of '
     'Acts shows him writing them.',
     'Nothing has been added and nothing left out. Every verse of the sixty-six books appears once, in the words of '
-    'the Fireside Bible, and each passage opens with a heading that names its book and chapter. The running head at '
+    '*The Covenant*, and each passage opens with a heading that names its book and chapter. The running head at '
     'the top of each page names the books and chapters on that page, and the list that follows the contents gives '
     'the pages where each book’s passages begin.',
     'Where the order of events is uncertain, the arrangement follows one reasonable view among several. It is a way '
@@ -54,7 +55,7 @@ ABOUT = [
 COPYRIGHT = [
     'Copyright © 2026 Christopher Gibson. All rights reserved.',
     '',
-    'The Fireside Bible is a paraphrase built on the World English Bible, which is in the public domain.',
+    '*The Covenant* is a paraphrase built on the World English Bible, which is in the public domain.',
     '',
     FM['isbn'],
 ]
@@ -99,7 +100,7 @@ def mdi(s):
     return re.sub(r'\*(.+?)\*', r'<i>\1</i>', s)
 
 # ---- drawing helpers -------------------------------------------------------------------------
-buf = io.BytesIO(); cv = canvas.Canvas(buf, pagesize=(W, H), initialFontName='G', initialFontSize=10); cv.setTitle('The Fireside Bible')
+buf = io.BytesIO(); cv = canvas.Canvas(buf, pagesize=(W, H), initialFontName='G', initialFontSize=10); cv.setTitle('The Covenant: The Bible in Narrative Present Tense')
 pageno = [0]
 def roman(n):
     out = ''
@@ -129,21 +130,22 @@ def flow(ps, y_top, y_bot=None):
     rest = list(ps); fr.addFromList(rest, cv); return rest
 
 # ---- i: half title ---------------------------------------------------------------------------
-text('THE FIRESIDE BIBLE', H - 3.2 * inch, 'GB', 15, DARK, cs=2)
+text('THE COVENANT', H - 3.2 * inch, 'GB', 15, DARK, cs=2)
 endpage(False)
 endpage(False)  # ii: blank
 # ---- iii: title page -------------------------------------------------------------------------
 y = H - 2.6 * inch
 text('THE', y + 34, 'G', 13, BROWN, cs=3)
-text('FIRESIDE BIBLE', y, 'GB', 28, DARK, cs=2.5)
+text('COVENANT', y, 'GB', 28, DARK, cs=2.5)
 rule(y - 22, 1.6 * inch)
-text(FM['volume'], y - 56, 'GI', 15, BROWN)  # the chronological edition
+text(TAGLINE, y - 48, 'G', 12, DARK, cs=0.3)
+text(FM['volume'], y - 92, 'GI', 15, BROWN)  # the chronological edition
 for i, s in enumerate(FM['sub']):
-    text(s, y - 100 - i * 20, 'G', 12, DARK)
+    text(s, y - 132 - i * 20, 'G', 12, DARK)
 endpage(False)
 # ---- iv: copyright ---------------------------------------------------------------------------
 cst = ParagraphStyle('c', fontName='G', fontSize=8, leading=11, textColor='#' + BODYC, alignment=TA_LEFT)
-cps = [Paragraph('<i>The Fireside Bible</i>, ' + FM['volume'] + ': ' + ' '.join(FM['sub']), cst), Paragraph('&nbsp;', cst)]
+cps = [Paragraph('<i>The Covenant: ' + TAGLINE + '</i>, ' + FM['volume'] + ': ' + ' '.join(FM['sub']), cst), Paragraph('&nbsp;', cst)]
 cps += [Paragraph(mdi(l) if l else '&nbsp;', cst) for l in COPYRIGHT]
 hgt = sum(p.wrap(TW, H)[1] for p in cps)
 flow(cps, MB + hgt + 4, MB)
@@ -274,7 +276,7 @@ try:
     wtr.set_page_label(nfm, len(wtr.pages) - 1, style=PageLabelStyle.DECIMAL, start=1)
 except Exception as e:
     print('page labels skipped:', e)
-wtr.add_metadata({'/Title': f'The Fireside Bible: {FM["volume"]}'})
+wtr.add_metadata({'/Title': f'The Covenant: {TAGLINE}, {FM["volume"]}'})
 wtr.write(OUT)
 # check every page against KDP's margins (inside 0.875", others 0.25") and that no annotations are left
 x = subprocess.run(['pdftotext', '-bbox', OUT, '-'], capture_output=True, text=True).stdout
