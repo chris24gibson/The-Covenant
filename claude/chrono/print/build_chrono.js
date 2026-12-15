@@ -40,11 +40,9 @@ PLAN.parts.forEach((part,pi)=>{
   const title=[
     new Paragraph({alignment:AlignmentType.CENTER,keepNext:true,spacing:{before:120,after:60},
       children:[hide('PT'+pi),new TextRun({text:('Part '+ORD[pi]).toUpperCase(),font:F,size:15,bold:true,color:GOLD,characterSpacing:40})]}),
-    new Paragraph({alignment:AlignmentType.CENTER,keepNext:true,spacing:{before:0,after:80},
-      children:[new TextRun({text:part.title.toUpperCase(),font:F,size:34,bold:true,color:DARK,characterSpacing:30})]}),
-    new Paragraph({alignment:AlignmentType.CENTER,keepNext:true,spacing:{before:0,after:220},
+    new Paragraph({alignment:AlignmentType.CENTER,keepNext:true,spacing:{before:0,after:220},   // no Bible title line under it (Pop, Dec 13)
       border:{bottom:{style:BorderStyle.SINGLE,size:6,color:GOLD,space:6}},
-      children:[new TextRun({text:'The Covenant',font:F,size:16,italics:true,color:BROWN})]})];
+      children:[new TextRun({text:part.title.toUpperCase(),font:F,size:34,bold:true,color:DARK,characterSpacing:30})]})];
   const body=[];
   part.passages.forEach((ps,qi)=>{
     const D=book(ps.book); const k=K++;
