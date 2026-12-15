@@ -1,7 +1,7 @@
 #!/bin/bash
 # build.sh : The Covenant, chronological edition, for KDP -> /home/claude/print/TheCovenant-Chronological.pdf
 # 66 books, no notes, 8.5 on 9.2 pt as Vol. 2, 7x10, two columns; each part on a new page.
-# Needs the work folder /home/claude/print (copy claude/print-tools/* there), /home/claude/fireside-bible
+# Needs the work folder /home/claude/print (copy claude/print-tools/* there), /home/claude/the-covenant
 # linked to the repo, static Gelasio in /root/.fonts/gelasio-static/, LibreOffice, and the docx package for node.
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd); cd /home/claude/print

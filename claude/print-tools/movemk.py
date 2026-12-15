@@ -1,5 +1,5 @@
 import json,re,sys
-F='/home/claude/fireside-bible/fsb-content.json'
+F='/home/claude/the-covenant/fsb-content.json'
 d=json.load(open(F))
 bk=[b for t in d['testaments'] for b in t['books'] if b['name']==sys.argv[1]][0]
 moves=json.load(open(sys.argv[2]))

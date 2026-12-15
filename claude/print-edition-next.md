@@ -13,10 +13,10 @@ Pop renamed the Bible "The Covenant: The Bible in Narrative Present Tense" (Dec 
 - **Left with the old name on purpose:** the repo name and its URLs, the `fsb-` file and cache names, internal working docs (`notes-vol1-*.md` and older sections of this file).
 
 ## Starting a new session
-1. Clone the repo with push access: `add_repo firesidebible/Fireside-Bible`, access "push". If the session's automatic approval check refuses, ask Pop to confirm and retry once (on Nov 30 it was refused once, then went through after Pop approved). Read-only fallback: `add_repo` with access "read" (the repo is public).
-2. Rebuild the work folder `/home/claude/print/` from `claude/print-build-v2.md` (`prep.py`, `stamp.py`) and `claude/print-edition-plan.md` (`build.js`, `patch.py`), plus `vtext.py`, `bcheck.py` and `movemk.py` below. Set `NODE_PATH=/opt/npm-tools/node_modules`. The scripts expect the repo at `/home/claude/fireside-bible`. (With a hand list, `prep.py` ignores MAXPER and WORDS: `python3 prep.py BOOK 0 0 BOOK.hand.json`.) The docx skill's `soffice.py` is under `/root/.claude/skills/synced/*/docx/scripts/office/`.
+1. Clone the repo with push access: `add_repo firesidebible/the-covenant`, access "push". If the session's automatic approval check refuses, ask Pop to confirm and retry once (on Nov 30 it was refused once, then went through after Pop approved). Read-only fallback: `add_repo` with access "read" (the repo is public).
+2. Rebuild the work folder `/home/claude/print/` from `claude/print-build-v2.md` (`prep.py`, `stamp.py`) and `claude/print-edition-plan.md` (`build.js`, `patch.py`), plus `vtext.py`, `bcheck.py` and `movemk.py` below. Set `NODE_PATH=/opt/npm-tools/node_modules`. The scripts expect the repo at `/home/claude/the-covenant`. (With a hand list, `prep.py` ignores MAXPER and WORDS: `python3 prep.py BOOK 0 0 BOOK.hand.json`.) The docx skill's `soffice.py` is under `/root/.claude/skills/synced/*/docx/scripts/office/`.
 3. The note lists are `claude/print-notes-<book>.json`, each `[ref, category, lemma, text]`. Convert one to prep.py's hand-list form, `{"ch": [{"v", "orig", "why"}]}`, and run `python3 prep.py BOOK 0 0 BOOK.hand.json`.
-4. Opening a PR: `gh pr create` fails (GraphQL is blocked). Use `gh api repos/firesidebible/fireside-bible/pulls -f title=… -f head=BRANCH -f base=main -F body=@body.md`.
+4. Opening a PR: `gh pr create` fails (GraphQL is blocked). Use `gh api repos/firesidebible/the-covenant/pulls -f title=… -f head=BRANCH -f base=main -F body=@body.md`.
 5. Branch each book's PR from the latest `origin/main` (`git fetch --depth=5 origin main && git checkout -B BOOK-notes-vol1 origin/main`). **Stack a branch on another book's branch only while that book's PR is still open** (the books sit next to each other in both JSON files); say so in the PR body.
 6. The Hebrew (morphhb, Leningrad text) is reachable too: `curl -sL -o /home/claude/morphhb/wlc/Josh.xml https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/Josh.xml` (OSIS book codes: Josh, Judg, Ruth, 1Sam …). `heb.py` is in `claude/ot-voice-isaiah-joshua-judges-kings.md`.
 
@@ -207,7 +207,7 @@ with
 Writes `BOOK.vt.json` = `{"c:v": verse text}` from the pinned markers, for checking notes against the Fireside text (poetry lines joined with " / ").
 ```python
 import json,sys
-d=json.load(open('/home/claude/fireside-bible/fsb-content.json'))
+d=json.load(open('/home/claude/the-covenant/fsb-content.json'))
 bk=[b for t in d['testaments'] for b in t['books'] if b['name']==sys.argv[1]][0]
 V={}
 for ch in bk['chapters']:
@@ -231,7 +231,7 @@ Usage: `python3 vtext.py Deuteronomy`, then look up `V['6:4']` etc.
 For checking quotations of other books: `python3 fv.py "Psalms 1:2" "Hosea 2:15"`.
 ```python
 import json,sys
-d=json.load(open('/home/claude/fireside-bible/fsb-content.json'))
+d=json.load(open('/home/claude/the-covenant/fsb-content.json'))
 B={b['name']:b for t in d['testaments'] for b in t['books']}
 def verse(bk,c,v):
     ch=bk['chapters'][c-1]; P=ch['paragraphs']; M=ch['verses']
@@ -261,7 +261,7 @@ W={}
 for e in json.load(open(WEBF)):
     if 'verseNumber' in e and 'value' in e:
         k=f"{e['chapterNumber']}:{e['verseNumber']}"; W[k]=W.get(k,'')+' '+e['value']
-d=json.load(open('/home/claude/fireside-bible/fsb-content.json'))
+d=json.load(open('/home/claude/the-covenant/fsb-content.json'))
 bk=[b for t in d['testaments'] for b in t['books'] if b['name']==BOOK][0]
 STOP=set('the and that this with from they them their your you have will shall into unto there were what when which said says because for not are his him was who all but out has had then been also upon over before those these its it’s don’t won’t can’t whom yourselves yourself himself any every one ones made make'.split())
 def cw(t):
@@ -346,7 +346,7 @@ for a in sys.argv[3:]:
 **Moving markers: `movemk.py BOOK moves.json`**, where `moves.json` is `[[chapter, verse, "anchor phrase"], …]`. The anchor must occur exactly once between the neighbouring markers. It sets the marker, validates order, word starts, no marker in a heading, and that each same-chapter heading's range starts at the next marker, then writes `fsb-content.json` with `json.dumps(d, ensure_ascii=False, indent=1)` (no trailing newline).
 ```python
 import json,re,sys
-F='/home/claude/fireside-bible/fsb-content.json'
+F='/home/claude/the-covenant/fsb-content.json'
 d=json.load(open(F))
 bk=[b for t in d['testaments'] for b in t['books'] if b['name']==sys.argv[1]][0]
 moves=json.load(open(sys.argv[2]))

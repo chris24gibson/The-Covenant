@@ -13,7 +13,7 @@ TW = (7 - 0.875 - 0.5) * 72; SIZE = 7.5
 plan = json.load(open(PLAN))
 books = [ps['book'] for part in plan['parts'] for ps in part['passages']]
 firstch = [ps['chapters'][0]['c'] for part in plan['parts'] for ps in part['passages']]
-D = json.load(open('/home/user/fireside-bible/fsb-content.json'))
+D = json.load(open('/home/user/the-covenant/fsb-content.json'))
 ONECH = {b['name'] for t in D['testaments'] for b in t['books'] if len(b['chapters']) == 1}
 x = subprocess.run(['pdftotext', '-bbox', IN, '-'], capture_output=True, text=True).stdout
 pages = []
