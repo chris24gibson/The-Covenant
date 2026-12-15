@@ -1,6 +1,6 @@
 # mkhand.py: turn every Vol. 1 note list into BOOK.hand.json (with the list's own ref) in /home/claude/print/
 import json,re,os,sys
-R='/home/user/fireside-bible'
+R='/home/user/the-covenant'
 d=json.load(open(R+'/fsb-content.json'))
 books=[b for t in d['testaments'] if t['name']!='Apocrypha' for b in t['books']]
 def lf(name):

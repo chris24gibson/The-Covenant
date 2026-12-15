@@ -4,7 +4,7 @@ W={}
 for e in json.load(open(WEBF)):
     if 'verseNumber' in e and 'value' in e:
         k=f"{e['chapterNumber']}:{e['verseNumber']}"; W[k]=W.get(k,'')+' '+e['value']
-d=json.load(open('/home/claude/fireside-bible/fsb-content.json'))
+d=json.load(open('/home/claude/the-covenant/fsb-content.json'))
 bk=[b for t in d['testaments'] for b in t['books'] if b['name']==BOOK][0]
 STOP=set('the and that this with from they them their your you have will shall into unto there were what when which said says because for not are his him was who all but out has had then been also upon over before those these its it’s don’t won’t can’t whom yourselves yourself himself any every one ones made make'.split())
 def cw(t):

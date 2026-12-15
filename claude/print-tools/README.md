@@ -1,6 +1,6 @@
 # Print tools (copied from the work folder, Dec 4)
 
-Working copies of the scripts behind the Vol. 1 test PDF. They expect the work folder at `/home/claude/print/` (the `vol/` scripts in `/home/claude/print/vol/`), the repo at `/home/user/fireside-bible` (mkvol.py) or `/home/claude/fireside-bible` (the older scripts; one is a symlink to the other), `NODE_PATH=/opt/npm-tools/node_modules`, and static Gelasio in `/root/.fonts/gelasio-static/`.
+Working copies of the scripts behind the Vol. 1 test PDF. They expect the work folder at `/home/claude/print/` (the `vol/` scripts in `/home/claude/print/vol/`), the repo at `/home/user/the-covenant` (mkvol.py) or `/home/claude/the-covenant` (the older scripts; one is a symlink to the other), `NODE_PATH=/opt/npm-tools/node_modules`, and static Gelasio in `/root/.fonts/gelasio-static/`.
 
 - `prep.py`, `build.js`, `patch.py`: one book to a test DOCX. `prep.py` now prints each note's own ref from the hand list (e.g. "16:9,11"). `build.js` sets `*…*` in italics (Selah and the psalm and Habakkuk music notes) and takes `SZ`, `LEAD`, `MT`, `MB` from the environment (half-points and twips) for page-count tests.
 - `mkhand.py`: writes every book's `BOOK.hand.json` from `claude/print-notes-*.json` (66 books, 1,804 notes) and `books.json` (canonical order).

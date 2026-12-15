@@ -2,7 +2,7 @@
 # Each part lists its passages; each passage has its book, its printed heading ("JOB", "PSALM 90",
 # "1 KINGS 2:13–46") and, per chapter, the verse range it covers.
 import json, sys
-REPO = '/home/user/fireside-bible'
+REPO = '/home/user/the-covenant'
 C = json.load(open(f'{REPO}/fsb-chrono.json'))
 D = json.load(open(f'{REPO}/fsb-content.json'))
 B = {b['name']: b for t in D['testaments'] for b in t['books']}

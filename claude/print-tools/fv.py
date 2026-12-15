@@ -1,5 +1,5 @@
 import json,sys
-d=json.load(open('/home/claude/fireside-bible/fsb-content.json'))
+d=json.load(open('/home/claude/the-covenant/fsb-content.json'))
 B={b['name']:b for t in d['testaments'] for b in t['books']}
 def verse(bk,c,v):
     ch=bk['chapters'][c-1]; P=ch['paragraphs']; M=ch['verses']

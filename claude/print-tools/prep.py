@@ -6,8 +6,8 @@
 import json, re, sys
 BOOK = sys.argv[1]; MAXPER = int(sys.argv[2]); WMAX = int(sys.argv[3])
 NOTELIST = sys.argv[4] if len(sys.argv) > 4 else None
-d = json.load(open('/home/claude/fireside-bible/fsb-content.json'))
-N = json.load(open('/home/claude/fireside-bible/fsb-notes.json')).get(BOOK, {})
+d = json.load(open('/home/claude/the-covenant/fsb-content.json'))
+N = json.load(open('/home/claude/the-covenant/fsb-notes.json')).get(BOOK, {})
 bk = [b for t in d['testaments'] for b in t['books'] if b['name'] == BOOK][0]
 
 def blocks_for(ch):

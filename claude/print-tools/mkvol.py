@@ -11,7 +11,7 @@ MI,MO=1260/20,720/20; SHIFT=MI-MO          # inside minus outside margin, in pt
 pdfmetrics.registerFont(TTFont('HF','/root/.fonts/gelasio-static/Gelasio-Regular.ttf')); face=pdfmetrics.getFont('HF').face
 TW=(7-0.875-0.5)*72; SIZE=7.5
 books=json.load(open('books.json'))
-D=json.load(open('/home/user/fireside-bible/fsb-content.json'))
+D=json.load(open('/home/user/the-covenant/fsb-content.json'))
 ONECH={b['name'] for t in D['testaments'] for b in t['books'] if len(b['chapters'])==1}
 tmp=PdfWriter(); owner=[]
 for b in books:

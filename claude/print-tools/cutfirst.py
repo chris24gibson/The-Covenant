@@ -1,7 +1,7 @@
 # cutfirst.py: collect each book's cut-first refs from the notes docs, check them against the print-note lists,
 # and write cutfirst.json {book_file_key: [ref,...]} for mkhand.py's CUT mode.
 import json,re,glob,os
-R='/home/user/fireside-bible/claude/'
+R='/home/user/the-covenant/claude/'
 cut={}
 for f in sorted(glob.glob(R+'notes-vol1-*.md')):
     key=os.path.basename(f)[11:-3]; s=open(f).read()

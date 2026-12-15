@@ -1,7 +1,7 @@
 # wordcheck.py BODY.pdf : every word of the 66 books' text (section heads aside) is in the PDF, as often as in fsb-content.json
 import json, re, subprocess, sys
 from collections import Counter
-D = json.load(open('/home/user/fireside-bible/fsb-content.json'))
+D = json.load(open('/home/user/the-covenant/fsb-content.json'))
 norm = lambda s: re.findall(r"[a-z0-9]+", re.sub(r"(?<=\w)-(?=\w)", '', s.lower().replace('’', "'").replace("'", '')))  # pdftotext joins words hyphenated at a line end
 want = Counter()
 for t in D['testaments']:

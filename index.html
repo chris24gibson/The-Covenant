@@ -885,7 +885,7 @@ const NOTES_URL  = './fsb-notes.json';
 const DEVO_URL   = './fsb-devotional.json';
 const CHRONO_URL = './fsb-chrono.json';
 const ORDER_KEY  = 'fsb-order';   // 'canon' (book order) or 'chrono'
-const README_URL = 'https://raw.githubusercontent.com/firesidebible/Fireside-Bible/main/README.md';
+const README_URL = 'https://raw.githubusercontent.com/chris24gibson/The-Covenant/main/README.md';
 
 /* ── Paragraph rendering ────────────────────────────────────────────── */
 // Section heads arrive as plain paragraphs shaped "Title · 1:1–7".
@@ -1855,7 +1855,7 @@ async function loadReadme() {
     aboutBody.innerHTML = mdToHtml(md);
     readmeLoaded = true;
   } catch(e) {
-    aboutBody.innerHTML = '<p style="color:var(--accent)">Could not load README (' + e.message + ').</p><p>View it at <a href="https://github.com/firesidebible/Fireside-Bible" target="_blank">github.com/firesidebible/Fireside-Bible</a>.</p>';
+    aboutBody.innerHTML = '<p style="color:var(--accent)">Could not load README (' + e.message + ').</p><p>View it at <a href="https://github.com/chris24gibson/The-Covenant" target="_blank">github.com/chris24gibson/The-Covenant</a>.</p>';
   }
 }
 

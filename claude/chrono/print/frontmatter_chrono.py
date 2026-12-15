@@ -19,7 +19,7 @@ from reportlab.lib.enums import TA_JUSTIFY, TA_CENTER, TA_LEFT
 
 BODY, OUT, PLANF = sys.argv[1], sys.argv[2], sys.argv[3]
 VOL = 'C'
-REPO = '/home/user/fireside-bible'
+REPO = '/home/user/the-covenant'
 PLAN = json.load(open(PLANF))
 FD = '/root/.fonts/gelasio-static/'
 for n, f in (('G', 'Regular'), ('GB', 'Bold'), ('GI', 'Italic')):

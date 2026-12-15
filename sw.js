@@ -36,7 +36,7 @@ const CORE = [
 // this worker answers that request it can fall back to a plain letter tile.
 const LEFT_ALONE = ['./manifest.webmanifest', './icons/', './favicon.ico'];
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..700&display=swap';
-const README   = 'https://raw.githubusercontent.com/firesidebible/Fireside-Bible/main/README.md';
+const README   = 'https://raw.githubusercontent.com/chris24gibson/The-Covenant/main/README.md';
 
 const abs = (p) => new URL(p, self.registration.scope).href;
 const CORE_URLS = CORE.map(abs);

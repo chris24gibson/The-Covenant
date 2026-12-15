@@ -17,7 +17,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.enums import TA_JUSTIFY, TA_CENTER, TA_LEFT
 
 VOL, BODY, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
-REPO = '/home/user/fireside-bible'
+REPO = '/home/user/the-covenant'
 BL = sys.argv[4] if len(sys.argv) > 4 else (f'{REPO}/claude/print-tools/books.json' if VOL == '1' else f'{REPO}/claude/print-tools/vol2/books_all.json')
 FD = '/root/.fonts/gelasio-static/'
 for n, f in (('G', 'Regular'), ('GB', 'Bold'), ('GI', 'Italic')):

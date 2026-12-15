@@ -10,7 +10,7 @@ IN,OUT=sys.argv[1],sys.argv[2]; BL=sys.argv[3] if len(sys.argv)>3 else 'books.js
 pdfmetrics.registerFont(TTFont('HF','/root/.fonts/gelasio-static/Gelasio-Regular.ttf')); face=pdfmetrics.getFont('HF').face
 TW=(7-0.875-0.5)*72; SIZE=7.5
 books=json.load(open(BL))
-D=json.load(open('/home/user/fireside-bible/fsb-content.json'))
+D=json.load(open('/home/user/the-covenant/fsb-content.json'))
 ONECH={b['name'] for t in D['testaments'] for b in t['books'] if len(b['chapters'])==1}
 x=subprocess.run(['pdftotext','-bbox',IN,'-'],capture_output=True,text=True).stdout
 pages=[]
