@@ -39,7 +39,7 @@ rgb = lambda c: tuple(int(c[k:k + 2], 16) / 255 for k in (0, 2, 4))
 # ---- wording ---------------------------------------------------------------------------------
 TAGLINE = 'The Bible in Narrative Present Tense'   # the title's subtitle (Pop, Dec 12: "The Covenant: The Bible in Narrative Present Tense")
 FM = {'volume': 'The Chronological Edition', 'sub': ['The Old and New Testaments', 'in the Order of Events'],
-      'isbn': 'ISBN [to come: Chronological Edition]', 'apocrypha_para': False, 'abbrev': False}
+      'isbn': 'ISBN 9798152707502', 'apocrypha_para': False, 'abbrev': False}
 ABOUT = [
     'This edition sets the whole of *The Covenant* in the order its events happened. The psalms stand beside '
     'the stories they grew out of, and the prophets beside the kings they spoke to. The four Gospels are woven into '
