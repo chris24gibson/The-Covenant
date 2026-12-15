@@ -38,7 +38,7 @@ rgb = lambda c: tuple(int(c[k:k + 2], 16) / 255 for k in (0, 2, 4))
 TAGLINE = 'The Bible in Narrative Present Tense'   # the title's subtitle (Pop, Dec 12: "The Covenant: The Bible in Narrative Present Tense")
 FM = {
     '1': {'volume': 'Volume One', 'sub': ['The Old and New Testaments', 'with Notes'],
-          'isbn': 'ISBN 9798148826002', 'apocrypha_para': False, 'abbrev': True},
+          'isbn': 'ISBN 9798152715859', 'apocrypha_para': False, 'abbrev': True},
     '2': {'volume': 'Volume Two', 'sub': ['The Old and New Testaments', 'with the Apocrypha'],
           'isbn': 'ISBN [to come: Volume Two]', 'apocrypha_para': True, 'abbrev': False},
 }[VOL]
