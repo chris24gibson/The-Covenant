@@ -87,7 +87,8 @@
   }
   html[data-theme="dark"] #devo-panel,
   html[data-theme="dark"] #about-panel,
-  html[data-theme="dark"] #bm-panel { background: #161616; border: 1px solid var(--rule); }
+  html[data-theme="dark"] #bm-panel,
+  html[data-theme="dark"] #plan-panel { background: #161616; border: 1px solid var(--rule); }
   html, body, #reader, #sidebar, #topbar, #nav-bar {
     transition: background-color .25s, color .25s, border-color .25s;
   }
@@ -187,14 +188,14 @@
   }
 
   /* ── Modals (shared look) ─────────────────────────────────────────── */
-  #devo-backdrop, #about-backdrop, #bm-backdrop {
+  #devo-backdrop, #about-backdrop, #bm-backdrop, #plan-backdrop {
     display: none; position: fixed; inset: 0;
     background: var(--scrim);
     z-index: 200; align-items: center; justify-content: center; padding: 16px;
   }
-  #devo-backdrop.open, #about-backdrop.open, #bm-backdrop.open { display: flex; }
+  #devo-backdrop.open, #about-backdrop.open, #bm-backdrop.open, #plan-backdrop.open { display: flex; }
 
-  #devo-panel, #about-panel, #bm-panel {
+  #devo-panel, #about-panel, #bm-panel, #plan-panel {
     background: var(--bg); border-radius: 14px;
     width: 100%; max-height: 85vh;
     display: flex; flex-direction: column;
@@ -203,23 +204,24 @@
   #devo-panel  { max-width: 560px; }
   #about-panel { max-width: 640px; }
   #bm-panel    { max-width: 460px; }
+  #plan-panel  { max-width: 500px; }
 
-  #devo-header, #about-header, #bm-header {
+  #devo-header, #about-header, #bm-header, #plan-header {
     display: flex; align-items: center; justify-content: space-between;
     padding: 10px 10px 10px 22px; border-bottom: 1px solid var(--rule); flex-shrink: 0;
   }
-  #devo-header h2, #about-header h2, #bm-header h2 {
+  #devo-header h2, #about-header h2, #bm-header h2, #plan-header h2 {
     font-size: .7rem; font-weight: 700;
     letter-spacing: .14em; color: var(--accent);
     text-transform: uppercase;
   }
-  #devo-close, #about-close, #bm-close {
+  #devo-close, #about-close, #bm-close, #plan-close {
     background: none; border: none; font-size: 1.1rem;
     color: var(--ink); cursor: pointer; line-height: 1;
     min-width: 44px; min-height: 44px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
   }
-  #devo-close:active, #about-close:active, #bm-close:active { background: var(--hover); }
+  #devo-close:active, #about-close:active, #bm-close:active, #plan-close:active { background: var(--hover); }
 
   /* ── Bookmarks ────────────────────────────────────────────────────── */
   #bm-body {
@@ -270,6 +272,143 @@
     font-size: .74rem; line-height: 1.5; color: var(--sidebar-dim);
     margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--rule);
   }
+
+  /* ── Reading plans ────────────────────────────────────────────────── */
+  #plan-body {
+    overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    padding: 22px 22px 24px; flex: 1;
+  }
+  .pl-intro { font-size: .95rem; line-height: 1.6; color: var(--ink-soft); }
+  .pl-label {
+    font-size: .66rem; font-weight: 700; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--accent); margin: 22px 0 8px;
+  }
+  .pl-seg { display: flex; gap: 8px; }
+  .pl-seg button {
+    flex: 1; min-width: 0; text-align: left; cursor: pointer;
+    background: none; border: 1px solid var(--rule); border-radius: 10px;
+    color: var(--ink); padding: 11px 12px; min-height: 64px;
+    display: flex; flex-direction: column; gap: 3px; transition: border-color .15s, background .15s;
+  }
+  .pl-seg button strong { font-size: .95rem; font-weight: 700; letter-spacing: -.01em; }
+  .pl-seg button span { font-size: .74rem; line-height: 1.35; color: var(--sidebar-dim); }
+  .pl-seg button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .pl-seg button[aria-pressed="true"] strong { color: var(--accent); }
+  .pl-seg button:active { background: var(--hover); }
+  .pl-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pl-first { font-size: .85rem; line-height: 1.5; color: var(--ink-soft); margin-top: 18px; }
+  .pl-first strong { color: var(--ink); }
+  .pl-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .pl-primary, .pl-ghost {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-size: .85rem; font-weight: 600; border-radius: 999px;
+    min-height: 46px; padding: 0 14px; cursor: pointer; white-space: nowrap;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .pl-primary { background: var(--ink); border: 1px solid var(--ink); color: var(--on-ink); }
+  .pl-primary:active { background: var(--accent); border-color: var(--accent); }
+  .pl-ghost { background: none; border: 1px solid var(--rule); color: var(--ink); }
+  .pl-ghost:active { background: var(--hover); border-color: var(--ink); }
+  @media (hover: hover) {
+    .pl-primary:hover { background: var(--accent); border-color: var(--accent); }
+    .pl-ghost:hover { border-color: var(--ink); }
+    .pl-seg button:hover { border-color: var(--ink); }
+  }
+  .pl-name { font-size: 1.7rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; color: var(--ink); }
+  .pl-sub { font-size: .8rem; font-weight: 500; color: var(--sidebar-dim); margin-top: 6px; }
+  .pl-bar { height: 6px; border-radius: 3px; background: var(--parchment); margin-top: 18px; overflow: hidden; }
+  html[data-theme="dark"] .pl-bar { background: #262626; }
+  .pl-bar span { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+  .pl-stat {
+    display: flex; justify-content: space-between; gap: 10px; margin-top: 8px;
+    font-size: .78rem; font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums;
+  }
+  .pl-stat .behind { color: var(--accent); }
+  .pl-card { margin-top: 22px; padding: 16px 16px 14px; border: 1px solid var(--rule); border-radius: 12px; }
+  .pl-card .pl-label { margin-top: 0; }
+  .pl-card h3 { font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; color: var(--ink); margin-bottom: 6px; }
+  .pl-runs-label { font-size: .72rem; font-weight: 600; color: var(--sidebar-dim); margin-top: 16px; }
+  .pl-runs { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pl-runs button {
+    background: none; border: 1px solid var(--rule); border-radius: 999px; cursor: pointer;
+    color: var(--ink); font-size: .8rem; font-weight: 500; padding: 7px 12px; min-height: 34px;
+    font-variant-numeric: tabular-nums;
+  }
+  .pl-runs button:active { background: var(--hover); border-color: var(--ink); }
+  @media (hover: hover) { .pl-runs button:hover { border-color: var(--ink); } }
+  .pl-card .pl-btns { margin-top: 14px; }
+  .pl-card p { font-size: .92rem; line-height: 1.6; color: var(--ink-soft); }
+  #pl-days { list-style: none; }
+  #pl-days li { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid var(--rule); }
+  #pl-days li:last-child { border-bottom: none; }
+  .pl-check {
+    width: 44px; height: 44px; flex-shrink: 0; background: none; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; margin-left: -10px;
+  }
+  .pl-check span {
+    width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--rule-strong);
+    display: flex; align-items: center; justify-content: center; color: transparent;
+    font-size: .7rem; font-weight: 800; transition: background .15s, border-color .15s;
+  }
+  html[data-theme="dark"] .pl-check span { border-color: var(--sidebar-dim); }
+  .pl-check[aria-pressed="true"] span { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pl-day {
+    flex: 1; min-width: 0; text-align: left; background: none; border: none; cursor: pointer;
+    color: var(--ink); padding: 9px 0; min-height: 50px; display: flex; flex-direction: column; gap: 1px;
+  }
+  .pl-day strong { font-size: .72rem; font-weight: 700; letter-spacing: .04em; color: var(--sidebar-dim); font-variant-numeric: tabular-nums; }
+  .pl-day span { font-size: .95rem; font-weight: 600; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pl-day.next strong { color: var(--accent); }
+  .pl-day.next strong::after { content: ' \00b7  Up next'; }
+  .pl-day.done span { color: var(--sidebar-dim); font-weight: 500; }
+  .pl-day:active { background: var(--hover); }
+  @media (hover: hover) { .pl-day:hover span { color: var(--accent); } }
+  .pl-foot-btns { display: flex; gap: 8px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--rule); }
+  .pl-foot-btns .pl-ghost { min-height: 40px; font-size: .8rem; }
+  @media (max-width: 360px) {   /* the smallest phones */
+    #plan-body { padding: 18px 16px 20px; }
+    .pl-card { padding: 14px 12px 12px; }
+    .pl-primary, .pl-ghost { font-size: .8rem; padding: 0 12px; }
+  }
+  .pl-foot {
+    font-size: .74rem; line-height: 1.5; color: var(--sidebar-dim); margin-top: 16px;
+  }
+
+  /* Plan strip: under the chapter, while it's part of the plan's reading */
+  #plan-strip {
+    margin-top: 44px; padding: 16px 0 0; border-top: 2px solid var(--rule-strong);
+  }
+  #plan-strip[hidden] { display: none; }
+  .ps-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    font-size: .66rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  }
+  .ps-head .ps-day { color: var(--accent); }
+  .ps-head .ps-count { color: var(--sidebar-dim); letter-spacing: .08em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ps-msg { font-size: .95rem; line-height: 1.5; color: var(--ink-soft); margin-top: 10px; }
+  .ps-msg strong { color: var(--ink); }
+  #plan-strip .pl-btns { margin-top: 14px; }
+  #plan-strip .pl-primary, #plan-strip .pl-ghost { flex: 0 1 auto; }
+  #plan-strip .pl-primary { flex: 1 1 auto; }
+
+  /* Sidebar link to the plans, pinned above the Hebrew link */
+  #plan-link {
+    display: flex; align-items: center; gap: 12px; flex-shrink: 0; width: 100%;
+    padding: 12px 18px 12px 22px; text-align: left; cursor: pointer; font: inherit;
+    background: none; border: 0; border-top: 1px solid var(--rule); color: var(--sidebar-text);
+    transition: background .15s;
+  }
+  #plan-link:active { background: var(--hover); }
+  @media (hover: hover) { #plan-link:hover { background: var(--hover); } }
+  #plan-link .hl-mark {
+    width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
+    background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center;
+  }
+  #plan-link .hl-mark svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #plan-link .hl-text { flex: 1; min-width: 0; line-height: 1.25; }
+  #plan-link .hl-label { display: block; font-size: .6rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  #plan-link .hl-title { display: block; font-size: .92rem; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #plan-link .hl-arrow { color: var(--sidebar-dim); font-size: .9rem; }
 
   /* ── Devotional ───────────────────────────────────────────────────── */
   #devo-body {
@@ -818,6 +957,11 @@
     <button type="button" data-order="chrono" aria-pressed="false">Chronological</button>
   </div>
   <div id="sidebar-inner"></div>
+  <button id="plan-link" type="button" aria-haspopup="dialog">
+    <span class="hl-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>
+    <span class="hl-text"><span class="hl-label">Reading plan</span><span class="hl-title" id="plan-link-title">Bible in a year or 90 days</span></span>
+    <span class="hl-arrow" aria-hidden="true">&#8594;</span>
+  </button>
   <a id="hebrew-link" href="hebrew/">
     <span class="hl-mark" lang="he" dir="rtl">רות</span>
     <span class="hl-text"><span class="hl-label">Learn Hebrew</span><span class="hl-title">Ruth in Hebrew</span></span>
@@ -837,6 +981,7 @@
       <h1 id="chapter-title"></h1>
       <span class="ornament">✦ ✦ ✦</span>
       <div id="chapter-body"></div>
+      <div id="plan-strip" hidden></div>
     </div>
   </div>
 </div>
@@ -892,6 +1037,16 @@
       <ul id="bm-list"></ul>
       <p class="bm-foot">The reader also reopens where you last stopped. Bookmarks are kept in this browser on this device, so clearing the browser&rsquo;s data erases them.</p>
     </div>
+  </div>
+</div>
+
+<div id="plan-backdrop">
+  <div id="plan-panel" role="dialog" aria-modal="true" aria-labelledby="plan-title">
+    <div id="plan-header">
+      <h2 id="plan-title">Reading plan</h2>
+      <button id="plan-close" aria-label="Close reading plan">&#10005;</button>
+    </div>
+    <div id="plan-body"></div>
   </div>
 </div>
 
@@ -997,7 +1152,7 @@ function renderParagraphs(paras, verses, opts) {
 
 /* ── State ──────────────────────────────────────────────────────────── */
 let bible = null, flatIndex = [], currentFlat = -1, readmeLoaded = false;
-let chrono = null, chronoPromise = null, bookLoc = {}, orderMode = 'canon';
+let chrono = null, chronoPromise = null, bookLoc = {}, orderMode = 'canon', flatKeys = null;
 let notesData = null, notesPromise = null;
 let devoData = null, devoPromise = null, devoKeys = [], devoIndex = -1;
 
@@ -1043,6 +1198,7 @@ async function init() {
     showOrderSwitch();
     loadNotes(); // fetch notes in the background; don't block the reader
     resumeLastSpot();
+    planInit();
   } catch (e) {
     splash.innerHTML = '<h2>Could not load content</h2><p>Make sure fsb-content.json is in the same directory.</p><p style="font-size:.8rem;opacity:.4;margin-top:8px">' + e.message + '</p>';
   }
@@ -1157,7 +1313,7 @@ function sliceChapter(ch, a, b) {
 }
 
 function buildIndex() {
-  flatIndex = [];
+  flatIndex = []; flatKeys = null;
   if (orderMode === 'chrono' && chrono) { buildChronoIndex(); return; }
   bible.testaments.forEach(function(t, ti) {
     t.books.forEach(function(b, bi) {
@@ -1330,6 +1486,7 @@ function navigateFlat(i) {
   setupNotes(book.name, chapter.number, chronoPage && x.partial ? [x.vFrom, x.vTo] : null);
   reader.scrollTo({ top: 0, behavior: 'instant' });
   bmAfterNavigate();
+  renderPlanStrip();
 }
 
 /* ── Verse picker ───────────────────────────────────────────────────── */
@@ -2081,9 +2238,9 @@ function showOrderSwitch() {
     b.setAttribute('aria-pressed', String(b.dataset.order === orderMode));
   });
 }
-async function setOrder(mode) {
+async function setOrder(mode, stay) {
   if (mode === orderMode || !bible) return;
-  var here = currentFlat >= 0 ? currentSpot() : null;
+  var here = currentFlat >= 0 && !stay ? currentSpot() : null;
   if (mode === 'chrono' && !chrono) {
     var btn = orderSwitch.querySelector('[data-order="chrono"]');
     btn.disabled = true;
@@ -2097,6 +2254,7 @@ async function setOrder(mode) {
   buildIndex();
   buildSidebar();
   currentFlat = -1;
+  renderPlanStrip();
   if (here) {
     var i = findSpot(here);
     if (i >= 0) {
@@ -2141,6 +2299,353 @@ bmBtn.addEventListener('click', openBookmarks);
 bmClose.addEventListener('click', closeBookmarks);
 bmBackdrop.addEventListener('click', function(e) { if (e.target === bmBackdrop) closeBookmarks(); });
 document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeBookmarks(); });
+
+/* ── Reading plans ──────────────────────────────────────────────────── */
+// The Bible in a year or in 90 days, in book order or chronological order.
+// fsb-plans.json (built by claude/plans/build_plans.py) cuts the reader's own
+// pages into days. Progress lives in this browser's storage, like bookmarks:
+// which plan is running, the day it started, and the days marked read. Each
+// plan keeps its own progress, so changing plans and coming back loses nothing.
+var PLANS_URL = './fsb-plans.json', PLAN_KEY = 'fsb-plan';
+var PLAN_INFO = {
+  'year-canon':  { days: 365, title: 'Bible in a Year', order: 'canon'  },
+  'year-chrono': { days: 365, title: 'Bible in a Year', order: 'chrono' },
+  '90-canon':    { days: 90,  title: 'Bible in 90 Days', order: 'canon'  },
+  '90-chrono':   { days: 90,  title: 'Bible in 90 Days', order: 'chrono' }
+};
+var planData = null, plansPromise = null, planDayMap = null, planDayMapId = null;
+var planChoosing = false, planChoice = null;
+var planBackdrop = document.getElementById('plan-backdrop');
+var planBody     = document.getElementById('plan-body');
+var planClose    = document.getElementById('plan-close');
+var planLink     = document.getElementById('plan-link');
+var planLinkTitle = document.getElementById('plan-link-title');
+var planStrip    = document.getElementById('plan-strip');
+
+function loadPlans() {
+  if (!plansPromise) {
+    plansPromise = fetch(PLANS_URL)
+      .then(function(res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function(data) { planData = data; return data; })
+      .catch(function(e) { plansPromise = null; throw e; });
+  }
+  return plansPromise;
+}
+function orderName(o) { return o === 'chrono' ? 'Chronological' : 'Book order'; }
+function planFullName(id) { var p = PLAN_INFO[id]; return p.title + ' \u00b7 ' + orderName(p.order); }
+
+function planState() {
+  var s = storeGet(PLAN_KEY, null);
+  if (!s || typeof s !== 'object') s = {};
+  if (!s.plans || typeof s.plans !== 'object') s.plans = {};
+  if (s.active && !PLAN_INFO[s.active]) s.active = null;
+  return s;
+}
+function planProgress(s, id) {
+  var p = s.plans[id];
+  if (!p || typeof p !== 'object') return null;
+  if (!Array.isArray(p.done)) p.done = [];
+  return p;
+}
+// Local calendar dates as YYYY-MM-DD, and whole days between two of them.
+function dateStr(d) {
+  var m = String(d.getMonth() + 1), dd = String(d.getDate());
+  return d.getFullYear() + '-' + (m.length < 2 ? '0' + m : m) + '-' + (dd.length < 2 ? '0' + dd : dd);
+}
+function daysFrom(a, b) {
+  var pa = a.split('-'), pb = b.split('-');
+  return Math.round((Date.UTC(+pb[0], pb[1] - 1, +pb[2]) - Date.UTC(+pa[0], pa[1] - 1, +pa[2])) / 864e5);
+}
+function shortDate(str) {
+  var p = str.split('-'), d = new Date(+p[0], p[1] - 1, +p[2]);
+  var opts = { month: 'short', day: 'numeric' };
+  if (d.getFullYear() !== new Date().getFullYear()) opts.year = 'numeric';
+  try { return d.toLocaleDateString(undefined, opts); } catch (e) { return str; }
+}
+function isDayDone(p, d) { return !!p && p.done.indexOf(d) >= 0; }
+function nextPlanDay(p, n) {
+  for (var d = 1; d <= n; d++) if (!isDayDone(p, d)) return d;
+  return 0;   // all read
+}
+function setDayDone(id, d, on) {
+  var s = planState(), p = planProgress(s, id);
+  if (!p) return;
+  p.done = p.done.filter(function(x) { return x !== d; });
+  if (on) p.done.push(d);
+  p.done.sort(function(a, b) { return a - b; });
+  storeSet(PLAN_KEY, s);
+  updatePlanLink();
+}
+
+// Pages are matched by book, chapter and (chronological order) first verse.
+function pageKey(x) {
+  var b = bible.testaments[x.ti].books[x.bi], c = b.chapters[x.ci];
+  return x.pi !== undefined ? b.name + '|' + c.number + '|' + x.vFrom : b.name + '|' + c.number;
+}
+function refKey(r) { return r.length > 2 ? r[0] + '|' + r[1] + '|' + r[2] : r[0] + '|' + r[1]; }
+function flatFind(ref) {
+  if (!flatKeys) {
+    flatKeys = {};
+    flatIndex.forEach(function(x, i) {
+      var t = bible.testaments[x.ti].name, k = pageKey(x);
+      // in book order, a name could be in the Apocrypha too: the canon one wins
+      if (!(k in flatKeys) || t !== 'Apocrypha') flatKeys[k] = i;
+    });
+  }
+  var i = flatKeys[refKey(ref)];
+  return i === undefined ? -1 : i;
+}
+function buildPlanDayMap(id) {
+  planDayMap = {}; planDayMapId = id;
+  planData.plans[id].days.forEach(function(day, di) {
+    day.pages.forEach(function(r, pi) { planDayMap[refKey(r)] = { day: di + 1, at: pi }; });
+  });
+}
+
+function updatePlanLink() {
+  var s = planState(), id = s.active, p = id && planProgress(s, id);
+  if (!id || !p) { planLinkTitle.textContent = 'Bible in a year or 90 days'; return; }
+  var n = PLAN_INFO[id].days, next = nextPlanDay(p, n);
+  planLinkTitle.textContent = next ? PLAN_INFO[id].title + ' \u00b7 Day ' + next : PLAN_INFO[id].title + ' \u00b7 Finished';
+}
+
+function planInit() {
+  updatePlanLink();
+  if (planState().active) loadPlans().then(function() { renderPlanStrip(); }, function() {});
+}
+
+// Open one day's reading at one of its pages, in the plan's own order.
+async function openPlanDay(id, d, at) {
+  var info = PLAN_INFO[id], day = planData.plans[id].days[d - 1];
+  if (!day) return;
+  if (orderMode !== info.order) {
+    await setOrder(info.order, true);
+    if (orderMode !== info.order) return;   // couldn't switch (offline before it was saved)
+  }
+  var i = flatFind(day.pages[at || 0]);
+  closePlan();
+  if (i < 0) return;
+  unpin();
+  navigateFlat(i);
+  closeNav();
+}
+
+/* The strip under a chapter that's part of the running plan */
+function renderPlanStrip() {
+  planStrip.hidden = true; planStrip.innerHTML = '';
+  if (!planData || currentFlat < 0 || !flatIndex[currentFlat]) return;
+  var s = planState(), id = s.active, p = id && planProgress(s, id);
+  if (!p || PLAN_INFO[id].order !== orderMode) return;
+  if (planDayMapId !== id) buildPlanDayMap(id);
+  var hit = planDayMap[pageKey(flatIndex[currentFlat])];
+  if (!hit) return;
+  var n = PLAN_INFO[id].days, d = hit.day, day = planData.plans[id].days[d - 1];
+  var count = day.pages.length, last = hit.at === count - 1;
+  var html = ['<div class="ps-head"><span class="ps-day">' + esc(PLAN_INFO[id].title) + ' \u00b7 Day ' + d + ' of ' + n + '</span>' +
+              (count > 1 ? '<span class="ps-count">' + (hit.at + 1) + ' of ' + count + '</span>' : '') + '</div>'];
+  var btns = [];
+  if (!last) {
+    var ni = flatFind(day.pages[hit.at + 1]);
+    if (ni >= 0 && ni !== currentFlat + 1) {
+      // the next page of today's reading isn't the next page of the Bible
+      // (book order skips the Apocrypha), so offer it here
+      btns.push('<button type="button" class="pl-primary" data-ps="next" data-at="' + (hit.at + 1) + '">Next: ' +
+                esc(flatIndex[ni].label) + ' &#8594;</button>');
+    } else {
+      html.push('<p class="ps-msg">Day ' + d + ' goes on with <strong>' + esc(flatIndex[ni] ? flatIndex[ni].label : '') + '</strong>. Tap Next below.</p>');
+    }
+  } else if (!isDayDone(p, d)) {
+    html.push('<p class="ps-msg">That\u2019s the end of Day ' + d + '.</p>');
+    btns.push('<button type="button" class="pl-primary" data-ps="done">Mark Day ' + d + ' as read</button>');
+  } else {
+    var nx = nextPlanDay(p, n);
+    if (nx) {
+      html.push('<p class="ps-msg">Day ' + d + ' is read. Up next is Day ' + nx + ', <strong>' + esc(planData.plans[id].days[nx - 1].label) + '</strong>.</p>');
+      btns.push('<button type="button" class="pl-primary" data-ps="open" data-day="' + nx + '">Start Day ' + nx + ' &#8594;</button>');
+    } else {
+      html.push('<p class="ps-msg"><strong>You\u2019ve read every day of the plan.</strong> That\u2019s the whole Bible.</p>');
+    }
+  }
+  btns.push('<button type="button" class="pl-ghost" data-ps="plan">See plan</button>');
+  html.push('<div class="pl-btns">' + btns.join('') + '</div>');
+  planStrip.innerHTML = html.join('');
+  planStrip.hidden = false;
+  planStrip.dataset.day = d;
+}
+planStrip.addEventListener('click', function(e) {
+  var b = e.target.closest('button[data-ps]');
+  if (!b) return;
+  var s = planState(), id = s.active, d = Number(planStrip.dataset.day);
+  if (!id || !planData) return;
+  if (b.dataset.ps === 'done') { setDayDone(id, d, true); renderPlanStrip(); }
+  else if (b.dataset.ps === 'next') openPlanDay(id, d, Number(b.dataset.at));
+  else if (b.dataset.ps === 'open') openPlanDay(id, Number(b.dataset.day), 0);
+  else if (b.dataset.ps === 'plan') openPlan();
+});
+
+/* The plan panel: pick a plan, or follow the one that's running */
+function renderPlan() {
+  var keepTop = planBody.scrollTop;
+  if (!planData) {
+    planBody.innerHTML = '<p class="pl-intro" style="text-align:center;opacity:.6">Loading\u2026</p>';
+    return;
+  }
+  var s = planState();
+  if (!s.active || planChoosing) renderPlanChooser(s);
+  else renderPlanActive(s, keepTop);
+}
+
+function renderPlanChooser(s) {
+  if (!planChoice) {
+    var a = s.active && PLAN_INFO[s.active];
+    planChoice = a ? { len: s.active.split('-')[0], order: a.order } : { len: 'year', order: orderMode };
+  }
+  var id = planChoice.len + '-' + planChoice.order, info = PLAN_INFO[id];
+  var P = planData.plans, p = planProgress(s, id), n = info.days;
+  var seg = function(k, v, title, sub) {
+    return '<button type="button" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (planChoice[k] === v) + '"><strong>' +
+           title + '</strong><span>' + sub + '</span></button>';
+  };
+  var html = [];
+  html.push('<p class="pl-intro">Read the whole Bible a portion at a time, with each day about the same length. ' +
+            'The plans cover the 66 books; the Apocrypha isn\u2019t in them.</p>');
+  html.push('<div class="pl-label">How long</div><div class="pl-seg" role="group" aria-label="How long">' +
+            seg('len', 'year', 'One year', 'About ' + P['year-' + planChoice.order].minutes + ' minutes a day') +
+            seg('len', '90', '90 days', 'About ' + P['90-' + planChoice.order].minutes + ' minutes a day') + '</div>');
+  html.push('<div class="pl-label">Order</div><div class="pl-seg" role="group" aria-label="Order">' +
+            seg('order', 'canon', 'Book order', 'Genesis through Revelation') +
+            seg('order', 'chrono', 'Chronological', 'In the order events happen') + '</div>');
+  var started = p && p.done.length;
+  if (started) {
+    var nx = nextPlanDay(p, n);
+    html.push('<p class="pl-first">You\u2019ve read ' + p.done.length + ' of ' + n + ' days of this plan' +
+              (nx ? '. Up next: <strong>Day ' + nx + ', ' + esc(P[id].days[nx - 1].label) + '</strong>.' : '.') + '</p>');
+  } else {
+    html.push('<p class="pl-first">Day 1: <strong>' + esc(P[id].days[0].label) + '</strong></p>');
+  }
+  html.push('<div class="pl-btns">' +
+            (s.active && planChoosing ? '<button type="button" class="pl-ghost" data-pl="back">Back</button>' : '') +
+            '<button type="button" class="pl-primary" data-pl="start">' +
+            (s.active === id ? 'Keep this plan' : started ? 'Continue this plan' : 'Start this plan') + '</button></div>');
+  if (!bmCanStore) html.push('<p class="pl-foot">This browser isn\u2019t letting the reader save anything, which private browsing can do, so a plan can\u2019t keep track of your days here.</p>');
+  planBody.innerHTML = html.join('');
+}
+
+function renderPlanActive(s, keepTop) {
+  var id = s.active, info = PLAN_INFO[id], n = info.days, days = planData.plans[id].days;
+  var p = planProgress(s, id);
+  if (!p) { p = s.plans[id] = { start: dateStr(new Date()), done: [] }; storeSet(PLAN_KEY, s); }
+  var read = p.done.length, nx = nextPlanDay(p, n);
+  // Where the calendar says you'd be: Day 1 on the start date, and so on.
+  var due = Math.min(n, Math.max(0, daysFrom(p.start, dateStr(new Date()))));   // days due before today
+  var gap = due - read, status;
+  if (!nx) status = '<span>Finished</span>';
+  else if (gap > 0) status = '<span class="behind">' + gap + (gap === 1 ? ' day' : ' days') + ' behind</span>';
+  else if (gap < 0) status = '<span>' + (-gap) + (gap === -1 ? ' day' : ' days') + ' ahead</span>';
+  else status = '<span>On track</span>';
+  var html = [];
+  html.push('<div class="pl-name">' + esc(info.title) + '</div>');
+  html.push('<div class="pl-sub">' + orderName(info.order) + ' \u00b7 started ' + esc(shortDate(p.start)) + '</div>');
+  html.push('<div class="pl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + read +
+            '"><span style="width:' + (read / n * 100).toFixed(2) + '%"></span></div>');
+  html.push('<div class="pl-stat"><span>' + read + ' of ' + n + ' days read</span>' + status + '</div>');
+  if (nx) {
+    var day = days[nx - 1];
+    html.push('<div class="pl-card"><div class="pl-label">Up next \u00b7 Day ' + nx + '</div><h3>' + esc(day.label) + '</h3>');
+    html.push('<div class="pl-btns"><button type="button" class="pl-primary" data-pl="read" data-day="' + nx + '">Start reading</button>' +
+              '<button type="button" class="pl-ghost" data-pl="mark" data-day="' + nx + '">Mark as read</button></div>');
+    if (day.runs.length > 1) {
+      html.push('<div class="pl-runs-label">' + day.runs.length + ' passages, in this order</div><ul class="pl-runs">' + day.runs.map(function(r) {
+        return '<li><button type="button" data-pl="run" data-day="' + nx + '" data-at="' + r[1] + '">' + esc(r[0]) + '</button></li>';
+      }).join('') + '</ul>');
+    }
+    html.push('</div>');
+  } else {
+    html.push('<div class="pl-card"><div class="pl-label">Finished</div><p>You\u2019ve read every day of this plan, the whole Bible from start to finish.</p></div>');
+  }
+  html.push('<div class="pl-label">Every day</div><ul id="pl-days">');
+  for (var d = 1; d <= n; d++) {
+    var done = isDayDone(p, d);
+    html.push('<li><button type="button" class="pl-check" data-pl="tick" data-day="' + d + '" aria-pressed="' + done +
+              '" aria-label="Day ' + d + ' read"><span>&#10003;</span></button>' +
+              '<button type="button" class="pl-day' + (done ? ' done' : '') + (d === nx ? ' next' : '') + '" data-pl="read" data-day="' + d +
+              '"><strong>Day ' + d + '</strong><span>' + esc(days[d - 1].label) + '</span></button></li>');
+  }
+  html.push('</ul>');
+  html.push('<div class="pl-foot-btns"><button type="button" class="pl-ghost" data-pl="change">Change plan</button>' +
+            '<button type="button" class="pl-ghost" data-pl="restart">Start over</button></div>');
+  html.push('<p class="pl-foot">Your plan is kept in this browser on this device, like your bookmarks, so clearing the browser\u2019s data erases it.</p>');
+  planBody.innerHTML = html.join('');
+  if (keepTop !== undefined && keepTop !== null) planBody.scrollTop = keepTop;
+}
+
+planBody.addEventListener('click', function(e) {
+  var b = e.target.closest('button');
+  if (!b || !planData) return;
+  var s = planState();
+  if (b.dataset.k) {   // a choice in the chooser
+    planChoice[b.dataset.k] = b.dataset.v;
+    renderPlan();
+    return;
+  }
+  var act = b.dataset.pl, d = Number(b.dataset.day);
+  if (act === 'start') {
+    var id = planChoice.len + '-' + planChoice.order;
+    if (!planProgress(s, id)) s.plans[id] = { start: dateStr(new Date()), done: [] };
+    s.active = id;
+    storeSet(PLAN_KEY, s);
+    planChoosing = false;
+    updatePlanLink(); renderPlan(); renderPlanStrip();
+    planBody.scrollTop = 0;
+  } else if (act === 'back') {
+    planChoosing = false; renderPlan(); planBody.scrollTop = 0;
+  } else if (act === 'change') {
+    planChoosing = true; planChoice = null; renderPlan(); planBody.scrollTop = 0;
+  } else if (act === 'restart') {
+    var name = planFullName(s.active);
+    if (!confirm('Start ' + name + ' over from Day 1? This clears the days you\u2019ve marked as read, and Day 1 becomes today.')) return;
+    s.plans[s.active] = { start: dateStr(new Date()), done: [] };
+    storeSet(PLAN_KEY, s);
+    updatePlanLink(); renderPlan(); renderPlanStrip();
+    planBody.scrollTop = 0;
+  } else if (act === 'read') {
+    openPlanDay(s.active, d, 0);
+  } else if (act === 'run') {
+    openPlanDay(s.active, d, Number(b.dataset.at));
+  } else if (act === 'mark') {
+    setDayDone(s.active, d, true); renderPlan(); renderPlanStrip();
+  } else if (act === 'tick') {
+    setDayDone(s.active, d, b.getAttribute('aria-pressed') !== 'true'); renderPlan(); renderPlanStrip();
+  }
+});
+
+async function openPlan() {
+  closeNotePop(true);
+  planChoosing = false; planChoice = null;
+  planBackdrop.classList.add('open');
+  if (!planData) {
+    renderPlan();
+    try { await loadPlans(); }
+    catch (e) {
+      planBody.innerHTML = '<p class="pl-intro" style="color:var(--accent);text-align:center">Could not load the reading plans (' + esc(e.message) + '). Check your connection and try again.</p>';
+      return;
+    }
+  }
+  renderPlan();
+  planBody.scrollTop = 0;
+  try { planClose.focus({ preventScroll: true }); } catch (e) {}
+}
+function closePlan() {
+  if (!planBackdrop.classList.contains('open')) return;
+  planBackdrop.classList.remove('open');
+}
+planLink.addEventListener('click', openPlan);
+planClose.addEventListener('click', closePlan);
+planBackdrop.addEventListener('click', function(e) { if (e.target === planBackdrop) closePlan(); });
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closePlan(); });
 
 /* ── Installable app: offline copy and quiet updates ────────────────── */
 (function() {
