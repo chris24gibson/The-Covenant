@@ -12,7 +12,8 @@
 'use strict';
 const CACHE = 'ruth-hebrew-v1';
 const FONTS = 'ruth-hebrew-fonts-v1';
-const CORE = ['./', './index.html', './app.js', './data/course.json', './data/text.json'];
+// The last two are the optional sign-in shared with the reader (sync across devices).
+const CORE = ['./', './index.html', './app.js', './data/course.json', './data/text.json', '../firebase-config.js', '../sync.js'];
 const abs = (p) => new URL(p, self.registration.scope).href;
 const CORE_URLS = CORE.map(abs);
 

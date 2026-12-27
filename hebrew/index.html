@@ -466,6 +466,10 @@
     h1.title { font-size: 2.4rem; }
     .passage { font-size: 1.04rem; }
   }
+  /* Optional sign-in that syncs across devices (../sync.js). Hidden until sync.js
+     finds the Firebase settings; .cv-in shows when signed in, .cv-out when not. */
+  html:not(.cv-sync-ready) [data-sync-open] { display: none !important; }
+  html:not(.cv-sync-in) .cv-in, html.cv-sync-in .cv-out { display: none !important; }
 </style>
 </head>
 <body class="nav-closed">
@@ -512,6 +516,8 @@
   <button id="update-dismiss" type="button" aria-label="Not now">&#10005;</button>
 </div>
 
+<script src="../firebase-config.js"></script>
+<script src="../sync.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

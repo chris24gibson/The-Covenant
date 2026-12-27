@@ -344,6 +344,7 @@ let V = { name: 'home' };   // the view now showing
 function currentLessonCtx() { return V.name === 'lesson' ? V.n : 0; }
 function show(view) {
   closePop();
+  if (syncWaiting && view.name !== 'quiz') { syncWaiting = false; load(); }   // progress synced in during a quiz
   V = view;
   render();
   $('#main').scrollTop = 0;
@@ -508,6 +509,7 @@ function renderSidebar() {
   h += '<button class="side-row' + (V.name === 'words' ? ' active' : '') + '" data-go="words"><span class="t">My words</span><span class="ref">' + learnedIds().length + '</span></button>';
   h += '<button class="side-row' + (V.name === 'letters' ? ' active' : '') + '" data-go="letters"><span class="t">Letters and vowels</span></button>';
   h += '<div class="side-label">The Covenant</div><a class="side-row" href="../"><span class="t">Back to the Covenant reader</span><span class="ref">&#8594;</span></a>';
+  h += '<button class="side-row" type="button" data-sync-open><span class="t">Sync across devices</span><span class="ref"><span class="cv-out">Sign in</span><span class="cv-in">On</span></span></button>';
   $('#sidebar-inner').innerHTML = h;
 }
 
@@ -865,6 +867,22 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 $('#update-reload').addEventListener('click', () => location.reload());
 $('#update-dismiss').addEventListener('click', () => $('#update-bar').classList.remove('show'));
+
+/* ── sync across devices (../sync.js) ──────────────────────────────── */
+// When progress from another device comes in, sync.js combines it with this
+// device's, saves it and fires covenant-sync. Reload it and redraw, except in
+// the middle of a quiz: that finishes first, and its save is combined again.
+let syncWaiting = false;
+function takeSynced() {
+  if (!C) return;
+  if (V.name === 'quiz') { syncWaiting = true; return; }
+  syncWaiting = false;
+  load();
+  render();
+}
+window.addEventListener('covenant-sync', (e) => {
+  if (((e.detail && e.detail.keys) || []).indexOf(STORE) >= 0) takeSynced();
+});
 
 /* ── start ─────────────────────────────────────────────────────────── */
 (async function start() {

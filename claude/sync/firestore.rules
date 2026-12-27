@@ -1,0 +1,16 @@
+rules_version = '2';
+
+// The Covenant · Firestore rules for sync across devices.
+// Each signed-in person has one document, users/{their id}, that only they
+// can read or write. Nothing else in the database can be read or written.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['data'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 500000;
+    }
+  }
+}

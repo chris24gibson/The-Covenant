@@ -374,6 +374,17 @@
     font-size: .74rem; line-height: 1.5; color: var(--sidebar-dim); margin-top: 16px;
   }
 
+  /* Optional sign-in that syncs across devices (sync.js). Hidden until sync.js
+     finds the Firebase settings; .cv-in shows when signed in, .cv-out when not. */
+  html:not(.cv-sync-ready) [data-sync-open] { display: none !important; }
+  html:not(.cv-sync-in) .cv-in, html.cv-sync-in .cv-out { display: none !important; }
+  .sync-foot {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 0;
+    background: none; border: 0; cursor: pointer; font: inherit; font-size: .78rem; font-weight: 700;
+    color: var(--accent); -webkit-tap-highlight-color: transparent;
+  }
+  .sync-foot svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
   /* Plan strip: under the chapter, while it's part of the plan's reading */
   #plan-strip {
     margin-top: 44px; padding: 16px 0 0; border-top: 2px solid var(--rule-strong);
@@ -1035,7 +1046,7 @@
       <button id="bm-add" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span id="bm-add-text">Bookmark this spot</span></button>
       <div class="bm-label">Saved</div>
       <ul id="bm-list"></ul>
-      <p class="bm-foot">The reader also reopens where you last stopped. Bookmarks are kept in this browser on this device, so clearing the browser&rsquo;s data erases them.</p>
+      <p class="bm-foot">The reader also reopens where you last stopped. <span class="cv-out">Bookmarks are kept in this browser on this device, so clearing the browser&rsquo;s data erases them.</span><span class="cv-in">Bookmarks are saved to your account too, so they&rsquo;re on every device where you sign in.</span><br><button type="button" class="sync-foot" data-sync-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.5 4.25 4.25 0 0 0 7 18z"/></svg><span class="cv-out">Sign in to sync across your devices</span><span class="cv-in">Synced across your devices</span></button></p>
     </div>
   </div>
 </div>
@@ -1060,6 +1071,8 @@
   </div>
 </div>
 
+<script src="firebase-config.js"></script>
+<script src="sync.js"></script>
 <script>
 const DATA_URL   = './fsb-content.json';
 const NOTES_URL  = './fsb-notes.json';
@@ -2577,7 +2590,9 @@ function renderPlanActive(s, keepTop) {
   html.push('</ul>');
   html.push('<div class="pl-foot-btns"><button type="button" class="pl-ghost" data-pl="change">Change plan</button>' +
             '<button type="button" class="pl-ghost" data-pl="restart">Start over</button></div>');
-  html.push('<p class="pl-foot">Your plan is kept in this browser on this device, like your bookmarks, so clearing the browser\u2019s data erases it.</p>');
+  html.push('<p class="pl-foot"><span class="cv-out">Your plan is kept in this browser on this device, like your bookmarks, so clearing the browser\u2019s data erases it.</span>' +
+            '<span class="cv-in">Your plan is saved to your account, like your bookmarks, so it\u2019s on every device where you sign in.</span><br>' +
+            '<button type="button" class="sync-foot" data-sync-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.5 4.25 4.25 0 0 0 7 18z"/></svg><span class="cv-out">Sign in to sync across your devices</span><span class="cv-in">Synced across your devices</span></button></p>');
   planBody.innerHTML = html.join('');
   if (keepTop !== undefined && keepTop !== null) planBody.scrollTop = keepTop;
 }
@@ -2646,6 +2661,34 @@ planLink.addEventListener('click', openPlan);
 planClose.addEventListener('click', closePlan);
 planBackdrop.addEventListener('click', function(e) { if (e.target === planBackdrop) closePlan(); });
 document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closePlan(); });
+
+/* ── Sync across devices (sync.js) ──────────────────────────────────── */
+// When sync.js brings in bookmarks, a plan or a reading spot from another
+// device, it saves them and fires covenant-sync. Redraw what shows them. A
+// newer spot from another device is opened only if nobody has touched this
+// page yet, so it never jumps while someone reads.
+var touchedPage = false;
+['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function(ev) {
+  window.addEventListener(ev, function() { touchedPage = true; }, { passive: true, capture: true });
+});
+window.addEventListener('covenant-sync', function(e) {
+  var keys = (e.detail && e.detail.keys) || [];
+  var has = function(k) { return keys.indexOf(k) >= 0; };
+  if (!bible || !flatIndex.length) return;   // still loading: it reads the new data when it opens
+  if (has(BM_KEY)) {
+    updateBmBtn();
+    if (bmBackdrop.classList.contains('open')) renderBookmarks();
+  }
+  if (has(PLAN_KEY)) {
+    updatePlanLink();
+    if (planData) renderPlanStrip();
+    else if (planState().active) loadPlans().then(function() { renderPlanStrip(); }, function() {});
+    if (planBackdrop.classList.contains('open')) renderPlan();
+  }
+  if (has(LAST_KEY) && !touchedPage && !bmBackdrop.classList.contains('open') && !planBackdrop.classList.contains('open')) {
+    resumeLastSpot();
+  }
+});
 
 /* ── Installable app: offline copy and quiet updates ────────────────── */
 (function() {
