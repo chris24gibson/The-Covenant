@@ -30,7 +30,9 @@ const CORE = [
   './fsb-notes.json',
   './fsb-devotional.json',
   './fsb-chrono.json',
-  './fsb-plans.json'
+  './fsb-plans.json',
+  './firebase-config.js',   // the optional sign-in (sync across devices)
+  './sync.js'
 ];
 // The app manifest and icons are left to the browser on purpose. iPhone
 // fetches the home-screen icon itself when you tap Add to Home Screen, and if
