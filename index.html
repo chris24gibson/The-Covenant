@@ -756,6 +756,9 @@
 
   /* ── Mobile ───────────────────────────────────────────────────────── */
   @media (max-width: 859px) {
+    /* phones: the menu stops above the bottom bar, so nothing in it hides behind Back and Next */
+    #sidebar { bottom: var(--footer-h); }
+    #hebrew-link { padding-bottom: 12px; }
     #content-wrap { padding: 36px 22px 44px; }
     #chapter-title { font-size: 2.4rem; }
     #chapter-body  { font-size: 1.04rem; }
