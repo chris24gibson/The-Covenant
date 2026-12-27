@@ -507,6 +507,7 @@ function renderSidebar() {
   h += '<div class="side-label">Reference</div>';
   h += '<button class="side-row' + (V.name === 'words' ? ' active' : '') + '" data-go="words"><span class="t">My words</span><span class="ref">' + learnedIds().length + '</span></button>';
   h += '<button class="side-row' + (V.name === 'letters' ? ' active' : '') + '" data-go="letters"><span class="t">Letters and vowels</span></button>';
+  h += '<div class="side-label">The Covenant</div><a class="side-row" href="../"><span class="t">Back to the Covenant reader</span><span class="ref">&#8594;</span></a>';
   $('#sidebar-inner').innerHTML = h;
 }
 

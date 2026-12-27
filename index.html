@@ -379,6 +379,24 @@
     flex: 1; padding: 8px 0 32px;
     scrollbar-width: thin; scrollbar-color: var(--rule) transparent;
   }
+  /* Companion app link, pinned under the book list */
+  #hebrew-link {
+    display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+    padding: 12px 18px calc(12px + env(safe-area-inset-bottom)) 22px;
+    border-top: 1px solid var(--rule); color: var(--sidebar-text); text-decoration: none;
+    transition: background .15s;
+  }
+  #hebrew-link:active { background: var(--hover); }
+  @media (hover: hover) { #hebrew-link:hover { background: var(--hover); } }
+  #hebrew-link .hl-mark {
+    width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
+    background: #1a2028; color: #c6b594; display: flex; align-items: center; justify-content: center;
+    font-family: 'Noto Serif Hebrew', 'Times New Roman', serif; font-size: 1.05rem; font-weight: 600;
+  }
+  #hebrew-link .hl-text { flex: 1; min-width: 0; line-height: 1.25; }
+  #hebrew-link .hl-label { display: block; font-size: .6rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  #hebrew-link .hl-title { display: block; font-size: .92rem; font-weight: 700; letter-spacing: -.01em; }
+  #hebrew-link .hl-arrow { color: var(--sidebar-dim); font-size: .9rem; }
   #sidebar-inner::-webkit-scrollbar { width: 4px; }
   #sidebar-inner::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 2px; }
 
@@ -797,6 +815,11 @@
     <button type="button" data-order="chrono" aria-pressed="false">Chronological</button>
   </div>
   <div id="sidebar-inner"></div>
+  <a id="hebrew-link" href="hebrew/">
+    <span class="hl-mark" lang="he" dir="rtl">רות</span>
+    <span class="hl-text"><span class="hl-label">Learn Hebrew</span><span class="hl-title">Ruth in Hebrew</span></span>
+    <span class="hl-arrow" aria-hidden="true">&#8594;</span>
+  </a>
 </nav>
 
 <div id="reader">
